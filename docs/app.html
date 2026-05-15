@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המנבא — סטרס · טלומרים · אוטואימוניות</title>
+<meta name="description" content="הרצת המודלים האמיתיים של המחקר בדפדפן: הזינו פרופיל וקבלו אומדן אורך טלומר וציון סיכון אוטואימוני — עם אי-הוודאות הכנה.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="brand">🧬 טלומרים &amp; אוטואימוניות</a>
+  <div class="links">
+    <a href="index.html#bio">הביולוגיה</a>
+    <a href="index.html#models">המודלים</a>
+    <a href="index.html#truth">המסקנה</a>
+    <a href="app.html" aria-current="page">המנבא</a>
+  </div>
+</nav>
+
+<header class="app-hero">
+  <div class="wrap reveal in">
+    <span class="tag">המנבא האינטראקטיבי</span>
+    <h1>הריצו את המודלים — בדפדפן שלכם</h1>
+    <p class="lede">
+      אותם Ridge ו-Logistic Regression שאומנו על 7,827 משתתפי NHANES,
+      מוקפאים ל-JSON ורצים כאן <strong>לגמרי בצד הלקוח</strong>
+      (תואם sklearn עד 1e-16). שנו פרמטר — והתוצאה מתעדכנת מיד.
+    </p>
+  </div>
+</header>
+
+<main class="wrap app-grid">
+
+  <section class="panel form-panel reveal in">
+    <h2>הפרופיל</h2>
+
+    <label class="fld">
+      <span>גיל: <b id="ageOut">50</b></span>
+      <input type="range" id="RIDAGEYR" min="19" max="85" value="50">
+    </label>
+
+    <label class="fld">
+      <span>מין</span>
+      <select id="sex">
+        <option value="Female">אישה</option>
+        <option value="Male">גבר</option>
+      </select>
+    </label>
+
+    <label class="fld">
+      <span>BMI</span>
+      <input type="number" id="BMXBMI" min="14" max="65" step="0.1" value="27">
+    </label>
+
+    <label class="fld">
+      <span>עישן/ה אי-פעם 100+ סיגריות?</span>
+      <select id="ever_smoker"><option value="0">לא</option><option value="1">כן</option></select>
+    </label>
+
+    <label class="fld">
+      <span>שתיין/ית כבד/ה אי-פעם?</span>
+      <select id="ever_heavy_drinker"><option value="0">לא</option><option value="1">כן</option></select>
+    </label>
+
+    <label class="fld">
+      <span>בריאות עצמית מדווחת</span>
+      <select id="HSD010">
+        <option value="1">מצוינת</option><option value="2">טובה מאוד</option>
+        <option value="3" selected>טובה</option><option value="4">סבירה</option>
+        <option value="5">גרועה</option>
+      </select>
+    </label>
+
+    <label class="fld">
+      <span>ימי מצב-רוח שלילי בחודש האחרון: <b id="stressOut">10</b></span>
+      <input type="range" id="stress_days_sum" min="0" max="90" value="10">
+    </label>
+
+    <label class="fld">
+      <span>אבחנה אוטואימונית / מפרקית</span>
+      <select id="autoimmune">
+        <option value="none">אין</option>
+        <option value="broad">דלקת מפרקים כלשהי</option>
+        <option value="strict">RA / סוכרת סוג 1</option>
+      </select>
+    </label>
+
+    <details class="adv">
+      <summary>פרמטרים נוספים (אופציונלי — אחרת ערך-אוכלוסייה טיפוסי)</summary>
+      <label class="fld">
+        <span>השכלה</span>
+        <select id="DMDEDUC2">
+          <option value="">— לא צוין —</option>
+          <option value="1.0">פחות מכיתה ט'</option>
+          <option value="2.0">ט'–י"א</option>
+          <option value="3.0">תיכון / GED</option>
+          <option value="4.0">השכלה על-תיכונית חלקית</option>
+          <option value="5.0">תואר אקדמי+</option>
+        </select>
+      </label>
+      <label class="fld">
+        <span>היקף מותניים (ס"מ)</span>
+        <input type="number" id="BMXWAIST" min="50" max="180" step="0.1" placeholder="ערך-אוכלוסייה">
+      </label>
+      <label class="fld">
+        <span>יחס הכנסה/עוני (0–5)</span>
+        <input type="number" id="INDFMPIR" min="0" max="5" step="0.1" placeholder="ערך-אוכלוסייה">
+      </label>
+    </details>
+  </section>
+
+  <section class="panel result-panel reveal in">
+    <h2>התוצאה</h2>
+
+    <div class="res-card telo">
+      <div class="res-head">
+        <span>אורך טלומר חזוי (T/S)</span>
+        <span class="badge">Model A · Ridge</span>
+      </div>
+      <div class="res-big"><span id="teloVal">—</span>
+        <small id="teloBand"></small></div>
+      <div class="meter"><div class="meter-fill" id="teloMeter"></div>
+        <div class="meter-ref" title="חציון אוכלוסייה ≈ 1.00"></div></div>
+      <p class="res-ctx" id="teloCtx"></p>
+    </div>
+
+    <div class="res-card risk">
+      <div class="res-head">
+        <span>ציון סיכון אוטואימוני</span>
+        <span class="badge">Model B · LogReg + Platt</span>
+      </div>
+      <div class="res-big"><span id="riskVal">—</span><small>%</small></div>
+      <div class="gauge"><div class="gauge-fill" id="riskGauge"></div></div>
+      <p class="res-ctx" id="riskCtx"></p>
+    </div>
+
+    <div class="disclaimer">
+      <b>⚠️ זה לא כלי אבחון.</b> המודלים חלשים מהותית
+      (Model A: R²≈0.16 ב-CV; Model B: AUC≈0.77). זהו <em>ציון אסוציאטיבי</em>
+      ברמת אוכלוסייה, לא ניבוי אישי. אי-הוודאות רחבה — ראו את הטווח (±).
+      גורמים שלא הוזנו מקבלים ערך-אוכלוסייה טיפוסי. אורך הטלומר ב-Model B
+      הוא <u>החיזוי</u> מ-Model A (כי איש אינו יודע את ה-T/S שלו).
+      אינו ייעוץ רפואי.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>איך זה עובד:</b> <code>scripts/export_models.py</code> מקפיא את
+      המודלים ל-<code>docs/model.json</code>; <code>infer.js</code>
+      משחזר את ה-preprocessing וה-dot-product — תואם sklearn עד 1e-16.</p>
+    <p><a href="index.html">← חזרה לסיפור המחקר</a></p>
+    <p class="muted">פרויקט ניתוח נתונים · 2026 · ללא תלויות, ללא שרת</p>
+  </div>
+</footer>
+
+<script src="infer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

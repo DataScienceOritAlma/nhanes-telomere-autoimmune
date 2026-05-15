@@ -86,9 +86,11 @@ py -3 scripts/model_classification.py
   `MODELING_REPORT.md`. הטלומר כמעט לא מוסיף ערך ניבויי מעבר לגיל.
 - שלב 6 (תיקוף): **הושלם** ✅ — CV±CI, שקלול-סקר, ספליין/אינטראקציות, כיול
   (Brier 0.114→0.057), רגישות. הממצאים חסינים. ראה `model_advanced.py`.
-- שלב 7 (דף נחיתה): **הושלם** ✅ — `docs/` Vanilla JS RTL עצמאי
-  (index/style/script + assets). **נותר למשתמש:** GitHub Pages Source=`/docs`.
-- **הפרויקט הושלם** — כל 7 השלבים. ראה `Plan.md` / `WORK_LOG.md`.
+- שלב 7 (דף נחיתה): **הושלם** ✅ — `docs/` Vanilla JS RTL עצמאי.
+- שלב 8 (אפליקציית מנבא): **הושלם** ✅ — `export_models.py`→`model.json`,
+  `infer.js`+`app.js`+`app.html`. פאריטי JS↔sklearn ≤2.2e-16 (424 מקרים).
+- **הפרויקט הושלם** — 8 שלבים. **נותר למשתמש:** `git push` ל-GitHub
+  + Pages Source = branch `main` תיקייה `/docs`. ראה `Plan.md`.
 
 **קובצי מידול:** `scripts/common.py` (מודול משותף — impute train-only +
 חוקי leakage + survey design), `scripts/model_regression.py`,

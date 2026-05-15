@@ -4,6 +4,32 @@
 
 ---
 
+## 2026-05-15 — שלב 8: אפליקציית מנבא client-side
+
+**מה נעשה:**
+- `scripts/export_models.py` — fit סופי על כל הנתונים, ייצוא
+  `docs/model.json` (9.5KB): Model A = Ridge על log10(T/S);
+  Model B = LogReg מאוזן + שכבת Platt (a,b מ-5-fold CV) להסתברות כנה.
+  כולל medians/modes/one-hot layout/scaler — מספיק לשחזור מלא ב-JS.
+- `docs/infer.js` — מנוע inference טהור (ללא DOM), משחזר במדויק את
+  `common.Preprocessor.transform` ואז scale→dot→link.
+- `docs/app.html` + `app.js` — טופס RTL אינטראקטיבי; שרשור:
+  Model A מנבא טלומר → מוזן כ-TELOMEAN ל-Model B (כי איש לא יודע T/S).
+  פיצ'רים שלא הוזנו → median/mode (נאמן ל-Preprocessor).
+- קישור מ-`index.html` (nav + באנר CTA).
+
+**ולידציה (קריטי):**
+- ספק מול sklearn: max|spec−sklearn| = **2.2e-16** (196 שורות, פייתון).
+- פאריטי JS מול sklearn: max abs error = **2.2e-16** על **424 מקרים**
+  (node, שני המודלים) → PARITY OK.
+- שרשור A→B שפוי: גיל 25→50→75 ⇒ טלומר 1.197→0.996→0.850;
+  סיכון 1.2%→2.9%→18.3% מול base 6.4%. עקבי עם ביולוגיה ועם הניתוח.
+
+**עיקרון:** האפליקציה מריצה את **המודלים האמיתיים** (לא קירוב),
+עם disclaimer בולט ואי-ודאות גלויה (±resid_sd, CV R²). יושרה > רושם.
+
+---
+
 ## 2026-05-15 — שלב 7: דף נחיתה (docs/)
 
 **מה נעשה:**

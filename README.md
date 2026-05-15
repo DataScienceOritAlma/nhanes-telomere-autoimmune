@@ -44,10 +44,18 @@ py -3 scripts/model_advanced.py         # שלב 6 — תיקוף
 
 **Stack:** Python · pandas · scikit-learn · LightGBM · matplotlib.
 
-## 🌐 דף הנחיתה
+## 🌐 דף הנחיתה + מנבא אינטראקטיבי
 
-`docs/` עצמאי לחלוטין. לפריסה: GitHub → **Settings → Pages →
-Source: branch `main`, תיקייה `/docs`**.
+`docs/` עצמאי לחלוטין (ללא תלויות, ללא שרת):
+- `index.html` — סיפור המחקר + 8 ויזואליזציות
+- `app.html` — **מנבא client-side**: `export_models.py` מקפיא את
+  Ridge (A) ו-LogReg+Platt (B) ל-`model.json`; `infer.js` משחזר את
+  ה-preprocessing וה-dot-product. **פאריטי מול sklearn ≤ 2.2e-16**
+  על 424 מקרים. הזינו פרופיל → אומדן טלומר + ציון סיכון, עם
+  אי-ודאות גלויה (זה לא כלי אבחון).
+
+לפריסה: GitHub → **Settings → Pages → Source: branch `main`,
+תיקייה `/docs`**.
 
 ## 📊 מקור הנתונים
 

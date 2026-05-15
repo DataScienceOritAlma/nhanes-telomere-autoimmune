@@ -38,7 +38,17 @@
 - [x] Vanilla JS, עברית RTL — `docs/index.html` + `style.css` + `script.js`
 - [x] 8 ויזואליזציות מסופרות בנרטיב; widget אבלציית-גיל אינטראקטיבי
 - [x] `docs/assets/` עצמאי (13 PNG) — `/docs` נפרס ישירות
-- [ ] **לפעולת המשתמש:** GitHub → Settings → Pages → Source = `/docs`
+
+## שלב 8 — אפליקציית מנבא (client-side) ✅
+- [x] `scripts/export_models.py` → `docs/model.json` (Ridge A + LogReg+Platt B)
+- [x] `docs/infer.js` — מנוע inference טהור, משחזר את `Preprocessor`
+- [x] `docs/app.html` + `app.js` — טופס אינטראקטיבי, שרשור A→B
+- [x] **פאריטי מוכח:** JS↔sklearn ≤ 2.2e-16 על 424 מקרים
+- [x] קישור מ-`index.html` (nav + CTA)
+
+## פעולות שנותרו (דורש חשבון GitHub שלך)
+- [ ] `git remote add origin …` + `git push -u origin main`
+- [ ] GitHub → Settings → Pages → Source = branch `main`, תיקייה `/docs`
 
 ---
 
