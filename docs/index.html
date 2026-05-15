@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סטרס, טלומרים ואוטואימוניות — ניתוח NHANES</title>
+<meta name="description" content="האם סטרס ומצבים אוטואימוניים מתבטאים באורך הטלומר — וכמה מזה באמת ניתן לנבא? ניתוח כן על 7,827 משתתפי NHANES.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand">🧬 טלומרים &amp; אוטואימוניות</a>
+  <div class="links">
+    <a href="#bio">הביולוגיה</a>
+    <a href="#data">הדאטה</a>
+    <a href="#eda">ממצאי EDA</a>
+    <a href="#models">המודלים</a>
+    <a href="#robust">תיקוף</a>
+    <a href="#truth">המסקנה</a>
+  </div>
+</nav>
+
+<header id="top" class="hero">
+  <div class="hero-inner reveal">
+    <p class="kicker">ניתוח נתונים · NHANES 1999–2002</p>
+    <h1>איך סטרס ואוטואימוניות<br>מתבטאים באורך הטלומר?</h1>
+    <p class="lede">
+      וחשוב לא פחות — <strong>כמה מזה באמת ניתן לנבא</strong>?
+      ניסינו, בכנות, על 7,827 משתתפים.
+    </p>
+    <div class="stats">
+      <div class="stat"><span class="num" data-to="7827">0</span><span class="lbl">משתתפים</span></div>
+      <div class="stat"><span class="num" data-to="-0.396" data-dec="3">0</span><span class="lbl">קורלציה גיל↔טלומר</span></div>
+      <div class="stat"><span class="num" data-to="0.199" data-dec="3">0</span><span class="lbl">R² ניבוי טלומר</span></div>
+      <div class="stat"><span class="num" data-to="0.742" data-dec="3">0</span><span class="lbl">ROC-AUC סיכון אוטואימוני</span></div>
+    </div>
+    <a href="#bio" class="cta">לסיפור המלא ↓</a>
+  </div>
+</header>
+
+<main>
+
+<section id="bio" class="sec">
+  <div class="wrap reveal">
+    <span class="tag">הרקע הביולוגי</span>
+    <h2>למה בכלל לצפות לקשר?</h2>
+    <p class="big">
+      ההשערה הביולוגית היא שרשרת — לא קפיצה. כל חוליה ידועה בספרות;
+      השאלה היא כמה אות שורד עד הסוף.
+    </p>
+    <ol class="chain">
+      <li><b>סטרס כרוני</b> מעלה קורטיזול</li>
+      <li>קורטיזול גבוה <b>מדכא טלומראז</b></li>
+      <li>פחות טלומראז → <b>קיצור טלומרים מואץ</b></li>
+      <li>טלומרים קצרים מסומנים כתאים זקנים → <b>דיסרגולציה חיסונית</b></li>
+      <li>דיסרגולציה → <b>סיכון אוטואימוני מוגבר</b> (RA, SLE, Hashimoto…)</li>
+    </ol>
+    <p class="note">
+      כל חץ בשרשרת מוחלש ברעש ביולוגי וגנטי. לכן מראש ציפינו לאות
+      <em>חלש אך אמיתי</em> — וזו בדיוק הנקודה.
+    </p>
+  </div>
+</section>
+
+<section id="data" class="sec alt">
+  <div class="wrap reveal">
+    <span class="tag">הדאטה</span>
+    <h2>NHANES — והמחזורים היחידים עם טלומרים</h2>
+    <p class="big">
+      סקר הבריאות הלאומי של ה-CDC. רק מחזורי <b>1999–2000</b> ו-<b>2001–2002</b>
+      כוללים מדידת אורך טלומר (יחס T/S). אחרי איחוד 16 קבצים והצלבה
+      על מזהה משתתף נותרו <b>7,827</b> משתתפים עם מדידת טלומר תקפה.
+    </p>
+    <div class="grid3">
+      <div class="card"><h3>היעד A</h3><p>אורך טלומר (T/S) — רגרסיה רציפה</p></div>
+      <div class="card"><h3>היעד B</h3><p>סיכון אוטואימוני (RA / T1D משוער) — סיווג בינארי, שכיחות 6.4%</p></div>
+      <div class="card"><h3>הפיצ'רים</h3><p>גיל, מין, מוצא, השכלה, הכנסה, BMI, עישון, אלכוהול, פרוקסי-סטרס, קו-מורבידיות</p></div>
+    </div>
+    <p class="note">
+      מתודולוגיה: imputation מותאם על ה-train בלבד, מניעת leakage קפדנית
+      (כל עמודות בניית היעד הוסרו מ-Model B), ושקלול-סקר NHANES בתיקוף.
+    </p>
+  </div>
+</section>
+
+<section id="eda" class="sec">
+  <div class="wrap reveal">
+    <span class="tag">ממצאי EDA</span>
+    <h2>הגיל מנצח עוד לפני המידול</h2>
+    <p class="big">
+      הקשר החזק ביותר בדאטה הוא טריוויאלי וביולוגי: ככל שהגיל עולה,
+      הטלומר מתקצר (Pearson r = −0.396). כל אפקט אחר חייב להימדד
+      <em>לעומת</em> הגיל.
+    </p>
+    <figure>
+      <img src="assets/eda_02_telomere_vs_age.png" alt="טלומר יורד עם הגיל" loading="lazy">
+      <figcaption>אורך הטלומר יורד עם הגיל — האישוש הקלאסי לביולוגיית ההזדקנות.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/eda_03_telomere_by_autoimmune.png" alt="טלומר לפי מצב אוטואימוני" loading="lazy">
+      <figcaption>
+        חולי אוטואימוניות עם טלומר קצר יותר — אך הקבוצה החולה גם
+        מבוגרת יותר (confounder!). זו בדיוק הסיבה שצריך מודל רב-משתני.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="models" class="sec alt">
+  <div class="wrap reveal">
+    <span class="tag">המודלים</span>
+    <h2>שני מודלים על אותו דאטה</h2>
+
+    <h3 class="mh">📈 Model A — ניבוי אורך הטלומר</h3>
+    <p class="big">
+      הביצוע הטוב ביותר: R² = <b>0.199</b> (Ridge) — בדיוק בטווח
+      שצפינו (0.15–0.30). וכשמסירים את הגיל בלבד, הביצוע קורס:
+    </p>
+
+    <div class="ablation">
+      <div class="abl-bar">
+        <div class="abl-fill" id="ablFill" style="width:66%"></div>
+        <span class="abl-val" id="ablVal">R² = 0.199</span>
+      </div>
+      <div class="abl-btns">
+        <button class="on" data-r="0.199" data-w="66">עם גיל</button>
+        <button data-r="0.055" data-w="18">בלי גיל</button>
+      </div>
+      <p class="abl-cap">לחצו להחלפה — הגיל לבדו מסביר את רוב היכולת הניבויית.</p>
+    </div>
+
+    <figure>
+      <img src="assets/model_a_importance.png" alt="חשיבות פיצ'רים Model A" loading="lazy">
+      <figcaption>חשיבות פיצ'רים (permutation): הגיל שולט; אורח חיים תורם שולית.</figcaption>
+    </figure>
+
+    <h3 class="mh">🩺 Model B — סיכון אוטואימוני</h3>
+    <p class="big">
+      ROC-AUC = <b>0.742</b> (Random Forest), PR-AUC = 0.157 מול
+      base-rate 0.064 (~2.5× מעל אקראי). אבל הניסוי המעניין הוא אחר:
+    </p>
+    <div class="finding">
+      <span class="finding-num">≈0.000</span>
+      <p>
+        השינוי ב-ROC-AUC כשמסירים את <b>אורך הטלומר</b> מהמודל.
+        כלומר — הטלומר כמעט ולא מוסיף ערך ניבויי מעבר לגיל ולקו-מורבידיות.
+        ממצא מרכזי, ומפתיע רק למי שציפה לקסם.
+      </p>
+    </div>
+    <figure>
+      <img src="assets/model_b_roc_pr.png" alt="עקומות ROC ו-PR" loading="lazy">
+      <figcaption>ROC ו-Precision–Recall. ב-6% שכיחות, ה-PR-AUC הוא המדד הכן.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/model_b_ablation.png" alt="אבלציה Model B" loading="lazy">
+      <figcaption>עם/בלי טלומר — כמעט זהה. עם/בלי גיל — צניחה. הסיפור חוזר.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="robust" class="sec">
+  <div class="wrap reveal">
+    <span class="tag">שלב 6 · תיקוף</span>
+    <h2>האם הממצא חסין? כן.</h2>
+    <p class="big">
+      ממצא חלש מחייב חשד עצמי. בדקנו אותו בחמש דרכים — והוא שרד את כולן.
+    </p>
+    <div class="grid2">
+      <figure>
+        <img src="assets/model_adv_cv_ci.png" alt="CV עם רווחי סמך" loading="lazy">
+        <figcaption>5-fold CV + CI95 — ספרות שלב 5 בתוך הרווח. לא מקריות.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/model_adv_calibration.png" alt="כיול" loading="lazy">
+        <figcaption>כיול: Brier 0.114→0.057. מודל סיכון <b>חייב</b> להיות מכויל.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="assets/model_adv_sensitivity.png" alt="רגישות להגדרת היעד" loading="lazy">
+      <figcaption>
+        רגישות: strict / RA-only / broad — המסקנה עקבית. (broad קל יותר —
+        שכיחות גבוהה וקשר חזק יותר לגיל.)
+      </figcaption>
+    </figure>
+    <p class="note">
+      גם שקלול-סקר NHANES (WTMEC4YR) וגם ספליין-גיל + אינטראקציות
+      לא שינו את התמונה. האות החלש אינו ארטיפקט מתודולוגי.
+    </p>
+  </div>
+</section>
+
+<section id="truth" class="sec truth">
+  <div class="wrap reveal">
+    <span class="tag light">המסקנה הכנה</span>
+    <h2>אות חלש — אבל אמיתי</h2>
+    <p class="big">
+      הגיל שולט בשני המודלים. ציר סטרס→טלומר→אוטואימוניות נצפה
+      <b>בכיוון הצפוי</b>, אך תרומתו הניבויית צנועה. R² נמוך ו-AUC
+      בינוני הם <em>הממצא</em> — לא כשל.
+    </p>
+    <p class="big">
+      המטרה כאן לא הייתה למקסם מטריקה, אלא למדוד <b>בכנות</b> כמה אות
+      קיים. בביולוגיה, תשובה מהימנה של "מעט" שווה יותר מתשובה מנופחת
+      של "הרבה".
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>מקור הנתונים:</b> CDC / NCHS — NHANES 1999–2002 (פומבי, חינמי).</p>
+    <p><b>שחזור:</b> <code>download_nhanes.py → merge_nhanes.py → eda.py →
+      model_regression.py → model_classification.py → model_advanced.py</code></p>
+    <p><b>Stack:</b> Python · pandas · scikit-learn · LightGBM · matplotlib.
+      דף זה — Vanilla JS, ללא תלויות.</p>
+    <p class="muted">פרויקט ניתוח נתונים · 2026</p>
+  </div>
+</footer>
+
+<a href="#top" id="toTop" aria-label="לראש העמוד">↑</a>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# 🗺️ Plan — NHANES Telomere–Autoimmune
+
+תוכנית עבודה מתעדכנת. ✅ = הושלם · 🔄 = בתהליך · ⏳ = ממתין.
+
+---
+
+## שלב 1 — הקמה ✅
+- [x] מבנה תיקיות
+- [x] CLAUDE.md / README
+
+## שלב 2 — הורדת דאטה ✅
+- [x] `download_nhanes.py` — 16 קבצי XPT (CDC, מחזורים A+B)
+
+## שלב 3 — איחוד ✅
+- [x] `merge_nhanes.py` — `data/nhanes_merged.parquet` (7,827 × 31)
+- [x] הנדסת פיצ'רים: autoimmune_strict/broad, t1d_likely, stress_days_sum
+
+## שלב 4 — EDA ✅
+- [x] `eda.py` → `EDA_REPORT.md` + 4 ויזואליזציות
+- [x] ממצא: גיל↔טלומר r = −0.396 (מנבא דומיננטי)
+
+## שלב 5 — מידול ✅
+- [x] `common.py` — מודול משותף (impute train-only, leakage, one-hot)
+- [x] Model A — רגרסיה (`model_regression.py`): R² = 0.199 (Ridge)
+- [x] Model B — סיווג (`model_classification.py`): ROC-AUC = 0.742 (RF)
+- [x] Ablations: ללא-גיל (שני המודלים), ללא-טלומר (Model B)
+- [x] `MODELING_REPORT.md` + 6 ויזואליזציות
+
+## שלב 6 — שיפור ותיקוף ✅
+- [x] NHANES **survey weights** (WTMEC4YR) — אומדנים מייצגי-אוכלוסייה
+- [x] אינטראקציות: גיל×סטרס, גיל×BMI; ספליין טבעי על גיל
+- [x] כיול Model B (Platt/isotonic) — Brier 0.114 → 0.057
+- [x] 5-fold CV + CI95 — הספרות מ-שלב 5 בתוך הרווח (יציבות)
+- [x] רגישות: strict / RA-only / broad — מסקנה עקבית
+- [x] `scripts/model_advanced.py` + 3 ויזואליזציות; "שלב 6" ב-MODELING_REPORT.md
+
+## שלב 7 — דף נחיתה (docs/) ✅
+- [x] Vanilla JS, עברית RTL — `docs/index.html` + `style.css` + `script.js`
+- [x] 8 ויזואליזציות מסופרות בנרטיב; widget אבלציית-גיל אינטראקטיבי
+- [x] `docs/assets/` עצמאי (13 PNG) — `/docs` נפרס ישירות
+- [ ] **לפעולת המשתמש:** GitHub → Settings → Pages → Source = `/docs`
+
+---
+
+**עיקרון מנחה:** האות הביולוגי חלש מהותית. המטרה — מדידה *כנה* של הקשר
+סטרס→טלומר→אוטואימוניות, לא מקסום מטריקה. R² נמוך הוא תוצאה לגיטימית.

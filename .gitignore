@@ -1,0 +1,17 @@
+# Raw NHANES XPT files — large (~52MB) and fully regenerable via
+# scripts/download_nhanes.py. Not tracked.
+raw_data/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

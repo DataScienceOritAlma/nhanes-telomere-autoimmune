@@ -1,0 +1,108 @@
+# 📋 WORK_LOG — NHANES Telomere–Autoimmune
+
+לוג כרונולוגי. הרשומה החדשה ביותר למעלה.
+
+---
+
+## 2026-05-15 — שלב 7: דף נחיתה (docs/)
+
+**מה נעשה:**
+- נבנה אתר Vanilla JS בעברית RTL — `docs/index.html` + `style.css`
+  (7.7KB) + `script.js` (2.9KB), ללא תלויות חיצוניות.
+- נרטיב מלא: שאלת מחקר → שרשרת ביולוגית → דאטה → EDA → Model A/B →
+  תיקוף שלב 6 → המסקנה הכנה. 8 ויזואליזציות משולבות בסיפור.
+- אינטראקטיביות: scroll-reveal (IntersectionObserver), מוני-מספרים
+  מונפשים, ו-widget אבלציית-גיל (R² 0.199↔0.055 בלחיצה).
+- `docs/assets/` — 13 PNG מועתקים → `/docs` עצמאי לפריסה ישירה.
+- ולידציה: כל 10 ההפניות קיימות, תגיות מאוזנות, אין שגיאות מבנה.
+
+**לפעולת המשתמש:** GitHub → Settings → Pages → Source = branch `/docs`.
+
+**סטטוס פרויקט:** כל 7 השלבים הושלמו. הצינור המלא:
+`download → merge → eda → model_regression → model_classification →
+model_advanced` + דף נחיתה.
+
+---
+
+## 2026-05-15 — שלב 6: שיפור ותיקוף (robustness)
+
+**מה נעשה:**
+- הוספת survey weights ל-`merge_nhanes.py` (WTMEC4YR/2YR, SDMVPSU, SDMVSTRA)
+  → דאטה 7,827 × 35. `common.py` הורחב: `with_design`, `clf_target`.
+- נבנה `scripts/model_advanced.py` — 5 ניתוחי חוסן (CV מותאם בכל fold,
+  ללא leakage) + 3 ויזואליזציות + סעיף "שלב 6" ב-`MODELING_REPORT.md`.
+
+**תוצאות מספריות:**
+
+1. **5-fold CV ± CI95:**
+   - Model A · Ridge R² = 0.168 ± 0.036 (single-split שלב 5 = 0.199 — בתוך CI)
+   - Model A · LightGBM R² = 0.144 ± 0.034
+   - Model B · LogReg AUC = 0.757 ± 0.036 | RF AUC = 0.742 ± 0.028
+   - → ספרות שלב 5 בתוך הרווח → **יציבות אושרה**.
+2. **משוקלל-סקר (WTMEC4YR):** A·Ridge R²=0.157, B·LogReg AUC=0.717 —
+   התמונה לא משתנה מהותית (האות החלש אינו ארטיפקט דגימה).
+3. **ספליין+אינטראקציות:** Model A 0.167→0.167, Model B 0.759→0.759 —
+   **כמעט ללא שינוי** (גיל לינארי כבר לוכד את רוב המידע).
+4. **כיול Model B:** Brier 0.1144 (raw) → **0.0569 (sigmoid)** / 0.0574
+   (isotonic); ROC-AUC נשמר (~0.74). class_weight ניפח הסתברויות; הכיול תיקן.
+5. **רגישות יעד:** strict 0.742 · RA-only 0.743 · broad 0.799 (±CI) —
+   מסקנה עקבית; broad קל יותר (שכיחות גבוהה, קשר חזק יותר לגיל).
+
+**מסקנה:** ממצאי שלב 5 **חסינים** — יציבים תחת CV, שקלול, לא-ליניאריות
+וכיול, ועקביים לאורך הגדרות יעד. האות החלש הוא ממצא אמיתי, לא תוצר מתודולוגי.
+
+---
+
+## 2026-05-15 — שלב מידול (Model A + Model B)
+
+**מה נעשה:**
+- נבנה `scripts/common.py` — מודול משותף לטעינה, ניקוי קודים, imputation
+  (median/mode, **fit על train בלבד**), one-hot, והגדרות leakage לכל משימה.
+- נבנה `scripts/model_regression.py` (Model A) — ניבוי `TELOMEAN`.
+- נבנה `scripts/model_classification.py` (Model B) — סיווג `autoimmune_strict`.
+- הופקו 6 ויזואליזציות (`viz/model_a_*`, `viz/model_b_*`) ו-`MODELING_REPORT.md`.
+
+**תוצאות מספריות — Model A (רגרסיה, יעד log10(TELOMEAN), מטריקות בסקאלת T/S):**
+
+| מודל | R² | RMSE | MAE | R² ללא גיל |
+|---|---|---|---|---|
+| Ridge | 0.199 | 0.246 | 0.181 | 0.055 |
+| Lasso | 0.199 | 0.246 | 0.180 | 0.053 |
+| RandomForest | 0.187 | 0.248 | 0.184 | 0.059 |
+| LightGBM | 0.180 | 0.249 | 0.184 | 0.061 |
+
+→ R²=0.199 (בטווח הצפוי 0.15–0.30). הסרת גיל מפילה ל-~0.055 — **גיל הוא המנבא הדומיננטי**.
+
+**תוצאות מספריות — Model B (סיווג, שכיחות חיובי 6.4%):**
+
+| מודל | ROC-AUC | PR-AUC | ROC ללא טלומר | ROC ללא גיל |
+|---|---|---|---|---|
+| LogReg | 0.738 | 0.157 | 0.741 | 0.704 |
+| RandomForest | 0.742 | 0.157 | 0.742 | 0.685 |
+| LightGBM | 0.697 | 0.129 | 0.713 | 0.641 |
+
+→ ROC-AUC הטוב 0.742 (RandomForest). **הסרת `TELOMEAN` ≈0.000 שינוי** —
+הטלומר כמעט ולא מוסיף ערך ניבויי מעבר לגיל ולקו-מורבידיות. הסרת גיל מפילה
+ל-0.685. PR-AUC 0.157 מול base rate 0.064 (~2.5× מעל אקראי).
+
+**החלטות ארכיטקטורה:**
+- מודול משותף `common.py` (שני מודלים, אותו דאטה, חוקי leakage שונים).
+- imputation מותאם על train בלבד (מחלקת `Preprocessor`) — בלי דליפת test.
+- Model B: הוסרו **כל** עמודות בניית היעד (MCQ190, MCQ160A, t1d_likely,
+  DIQ*, autoimmune_broad) — מניעת leakage טריוויאלי.
+- imbalance: `class_weight`/`scale_pos_weight` (imblearn/SMOTE לא מותקן ולא נדרש).
+- `shap` לא מותקן → permutation importance במקום (model-agnostic, כן).
+
+**מסקנה מדעית:** האות הביולוגי חלש אך אמיתי. גיל שולט בשני המודלים;
+תרומת הטלומר לניבוי אוטואימוניות זניחה. R² נמוך ו-AUC צנוע הם *הממצא*, לא כשל.
+
+---
+
+## 2026-05-14 — הקמה, הורדה, איחוד, EDA
+
+- מבנה תיקיות נוצר.
+- `scripts/download_nhanes.py` — הורדת 16 קבצי XPT (TELO/DEMO/MCQ/BMX/SMQ/ALQ/DIQ/HSQ, מחזורים A+B).
+- `scripts/merge_nhanes.py` — איחוד ל-`data/nhanes_merged.parquet` (7,827 × 31).
+  הנדסת פיצ'רים: `autoimmune_strict/broad`, `t1d_likely`, `stress_days_sum`.
+- `scripts/eda.py` — `EDA_REPORT.md` + 4 ויזואליזציות.
+  ממצא מפתח: קורלציה גיל↔טלומר = −0.396.
