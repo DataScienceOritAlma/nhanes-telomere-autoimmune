@@ -126,6 +126,8 @@ def build_xy(task: str, drop_age: bool = False, drop_telomere: bool = False,
 
     task = "regression"     -> target TELOMEAN  (telomere length)
     task = "classification" -> target autoimmune_strict (RA or likely T1D)
+    task = "diabetes"       -> target DIQ010==1 (diagnosed diabetes;
+                               borderline/refused/DK rows are dropped)
 
     drop_age      : ablation — remove RIDAGEYR (age is the dominant signal).
     drop_telomere : ablation for the classifier — remove TELOMEAN to test
@@ -160,6 +162,19 @@ def build_xy(task: str, drop_age: bool = False, drop_telomere: bool = False,
         # TELOMEAN is the headline predictor we want to test.
         num = num + ["TELOMEAN"]
         drop = set(ALWAYS_DROP) | set(AUTOIMMUNE_CONSTRUCTION)
+    elif task == "diabetes":
+        # Keep only clean yes/no rows; borderline(3)/refused(7)/DK(9) out.
+        df = df[df["DIQ010"].isin([1, 2])].reset_index(drop=True)
+        y = (df["DIQ010"] == 1).astype(int)
+        # TELOMEAN is a candidate predictor here too (telomere–T2D link).
+        num = num + ["TELOMEAN"]
+        # Hard leakage: the DIQ items themselves, the T1D heuristic, and the
+        # autoimmune flags (autoimmune_strict/broad embed t1d_likely, which
+        # is built from DIQ010). None are in the base num/cat lists, but we
+        # drop them explicitly for safety and documentation.
+        drop = set(ALWAYS_DROP) | {"DIQ010", "DIQ040Q", "DIQ050",
+                                   "t1d_likely", "autoimmune_strict",
+                                   "autoimmune_broad", "MCQ190", "MCQ160A"}
     else:
         raise ValueError(f"unknown task: {task}")
 

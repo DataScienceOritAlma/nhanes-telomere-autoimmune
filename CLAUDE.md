@@ -88,9 +88,12 @@ py -3 scripts/model_classification.py
   (Brier 0.114→0.057), רגישות. הממצאים חסינים. ראה `model_advanced.py`.
 - שלב 7 (דף נחיתה): **הושלם** ✅ — `docs/` Vanilla JS RTL עצמאי.
 - שלב 8 (אפליקציית מנבא): **הושלם** ✅ — `export_models.py`→`model.json`,
-  `infer.js`+`app.js`+`app.html`. פאריטי JS↔sklearn ≤2.2e-16 (424 מקרים).
-- **הפרויקט הושלם** — 8 שלבים. **נותר למשתמש:** `git push` ל-GitHub
-  + Pages Source = branch `main` תיקייה `/docs`. ראה `Plan.md`.
+  `infer.js`+`app.js`+`app.html`.
+- שלב 9 (Model C — סוכרת): **הושלם** ✅ — `model_diabetes.py`, task
+  `diabetes` ב-`common.py`, כרטיס שלישי באפליקציה. ROC-AUC≈0.82
+  (בקרת-חיוב: ≫ Model B 0.74, אותו צינור). פאריטי A+B+C ≤2.8e-16
+  (633 מקרים).
+- **הפרויקט חי** — 9 שלבים, נדחף ל-GitHub, Pages פעיל. ראה `Plan.md`.
 
 **קובצי מידול:** `scripts/common.py` (מודול משותף — impute train-only +
 חוקי leakage + survey design), `scripts/model_regression.py`,

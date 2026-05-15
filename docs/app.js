@@ -83,6 +83,23 @@
       + "הציון שלך פי " + fmt(rel, 1) + " מהבסיס "
       + (rel >= 1 ? "(גבוה יותר)." : "(נמוך יותר).")
       + " ציון אסוציאטיבי בלבד — לא אבחון.";
+
+    // Model C — diabetes risk. Same chain: predicted telomere feeds C.
+    var rawC = Object.assign({}, f, { TELOMEAN: ts });
+    var c = INF.predict(spec.modelC, rawC);
+    var pc = c.value, baseC = spec.modelC.base_rate;
+    document.getElementById("dmVal").textContent = fmt(pc * 100, 1);
+    var gc = Math.max(2, Math.min(100, (pc / 0.6) * 100));
+    var dgf = document.getElementById("dmGauge");
+    dgf.style.width = gc + "%";
+    dgf.style.background = pc < baseC ? "#43A047"
+      : pc < baseC * 2 ? "#F9A825" : "#E53935";
+    var relC = pc / baseC;
+    document.getElementById("dmCtx").textContent =
+      "שכיחות באוכלוסייה ≈ " + fmt(baseC * 100, 1) + "%. "
+      + "הציון שלך פי " + fmt(relC, 1) + " מהבסיס "
+      + (relC >= 1 ? "(גבוה יותר). " : "(נמוך יותר). ")
+      + "סוכרת צפויה הרבה יותר טוב מאוטואימוניות — בקרת-חיוב כנה.";
   }
 
   function wire() {

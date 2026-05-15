@@ -200,6 +200,7 @@ footer .muted{margin-top:1rem;color:#5d7088}
 .res-card{border:1px solid var(--line);border-radius:14px;
   padding:1.1rem 1.2rem;margin-bottom:1.1rem;background:#fafcff}
 .res-card.risk{background:#fff8f7}
+.res-card.diab{background:#f4faf6}
 .res-head{display:flex;justify-content:space-between;align-items:center;
   font-size:.92rem;font-weight:600;color:var(--muted);gap:.5rem}
 .badge{font-size:.72rem;background:#eef2f8;color:var(--muted);

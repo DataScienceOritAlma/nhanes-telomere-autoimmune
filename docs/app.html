@@ -136,13 +136,25 @@
       <p class="res-ctx" id="riskCtx"></p>
     </div>
 
+    <div class="res-card diab">
+      <div class="res-head">
+        <span>ציון סיכון סוכרת</span>
+        <span class="badge">Model C · LogReg + Platt</span>
+      </div>
+      <div class="res-big"><span id="dmVal">—</span><small>%</small></div>
+      <div class="gauge"><div class="gauge-fill" id="dmGauge"></div></div>
+      <p class="res-ctx" id="dmCtx"></p>
+    </div>
+
     <div class="disclaimer">
-      <b>⚠️ זה לא כלי אבחון.</b> המודלים חלשים מהותית
-      (Model A: R²≈0.16 ב-CV; Model B: AUC≈0.77). זהו <em>ציון אסוציאטיבי</em>
-      ברמת אוכלוסייה, לא ניבוי אישי. אי-הוודאות רחבה — ראו את הטווח (±).
-      גורמים שלא הוזנו מקבלים ערך-אוכלוסייה טיפוסי. אורך הטלומר ב-Model B
-      הוא <u>החיזוי</u> מ-Model A (כי איש אינו יודע את ה-T/S שלו).
-      אינו ייעוץ רפואי.
+      <b>⚠️ זה לא כלי אבחון.</b> ביצועי המודלים ב-CV:
+      Model A R²≈0.16 · Model B (אוטואימוני) AUC≈0.77 ·
+      Model C (סוכרת) AUC≈0.82. סוכרת ניתנת לניבוי טוב יותר —
+      זו דווקא <em>בקרת-חיוב</em>: אותו צינור מוצא אות חזק כשהוא קיים,
+      ולכן האות החלש בטלומר/אוטואימוניות הוא ממצא אמיתי. כל אלה
+      <em>ציונים אסוציאטיביים</em> ברמת אוכלוסייה, לא ניבוי אישי.
+      גורמים שלא הוזנו מקבלים ערך-אוכלוסייה טיפוסי; אורך הטלומר ב-B/C
+      הוא <u>החיזוי</u> מ-Model A. אינו ייעוץ רפואי.
     </div>
   </section>
 

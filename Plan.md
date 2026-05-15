@@ -46,11 +46,18 @@
 - [x] **פאריטי מוכח:** JS↔sklearn ≤ 2.2e-16 על 424 מקרים
 - [x] קישור מ-`index.html` (nav + CTA)
 
+## שלב 9 — Model C: ניבוי סוכרת ✅
+- [x] `common.py` task=`diabetes` (DIQ010==1 vs 2; DIQ*/t1d/autoimmune מוסרים)
+- [x] `scripts/model_diabetes.py` — ROC/PR, אבלציות, importance, 3 viz,
+      סעיף מסודר ב-MODELING_REPORT (לפני מסקנות-על)
+- [x] בקרת-חיוב: ROC-AUC≈0.82 (>> Model B 0.74) — אותו צינור, אות חזק
+- [x] `model.json` כולל `modelC`; כרטיס סוכרת באפליקציה (שרשור A→C)
+- [x] **פאריטי A+B+C:** JS↔sklearn ≤ 2.8e-16 על 633 מקרים
+
 ## פריסה
 - [x] נדחף ל-GitHub: `github.com/DataScienceOritAlma/nhanes-telomere-autoimmune`
-- [ ] **נותר (web UI בלבד):** Settings → Pages → Source = branch `main`,
-      תיקייה `/docs` → האתר יעלה ב-
-      `https://datascienceoritalma.github.io/nhanes-telomere-autoimmune/`
+- [x] GitHub Pages פעיל — האתר חי
+      (`https://datascienceoritalma.github.io/nhanes-telomere-autoimmune/`)
 
 ---
 

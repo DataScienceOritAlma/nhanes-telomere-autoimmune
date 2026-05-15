@@ -110,7 +110,8 @@ def fit_block(task):
                      link="platt", platt_a=a, platt_b=b,
                      base_rate=float(y.mean()), cv_auc=float(auc),
                      n=int(len(y)))
-        print(f"[B] CV-rank AUC={auc:.3f}  base_rate={y.mean():.4f}  "
+        tag = "C" if task == "diabetes" else "B"
+        print(f"[{tag}] CV-rank AUC={auc:.3f}  base_rate={y.mean():.4f}  "
               f"platt a={a:.3f} b={b:.3f}  feats={len(cols)}")
     return block
 
@@ -118,11 +119,13 @@ def fit_block(task):
 def main():
     bundle = {
         "_about": ("In-browser inference spec. A: Ridge on log10(T/S). "
-                   "B: balanced LogReg + Platt calibration. Mirror "
-                   "common.Preprocessor.transform: fill cat with mode, "
-                   "one-hot, fill numeric with median, then scale->dot."),
+                   "B (autoimmune) & C (diabetes): balanced LogReg + Platt "
+                   "calibration. Mirror common.Preprocessor.transform: fill "
+                   "cat with mode, one-hot, fill numeric with median, then "
+                   "scale->dot, then link."),
         "modelA": fit_block("regression"),
         "modelB": fit_block("classification"),
+        "modelC": fit_block("diabetes"),
     }
     OUT.write_text(json.dumps(bundle, ensure_ascii=False, indent=1),
                    encoding="utf-8")
