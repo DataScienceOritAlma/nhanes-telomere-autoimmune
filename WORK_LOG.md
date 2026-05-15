@@ -18,9 +18,14 @@
 
 **לפעולת המשתמש:** GitHub → Settings → Pages → Source = branch `/docs`.
 
+**Git:** אותחל repo (branch `main`), נוספו `README.md` + `.gitignore`
+(מתעלם מ-`raw_data/` הגדול והמתחדש). Commit ראשוני — 48 קבצים מנוהלים,
+0 קבצי raw_data. **נותר למשתמש:** חיבור remote ל-GitHub + הפעלת Pages
+(`Source: main /docs`).
+
 **סטטוס פרויקט:** כל 7 השלבים הושלמו. הצינור המלא:
 `download → merge → eda → model_regression → model_classification →
-model_advanced` + דף נחיתה.
+model_advanced` + דף נחיתה, הכול תחת git.
 
 ---
 
