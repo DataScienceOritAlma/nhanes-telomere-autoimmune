@@ -46,9 +46,11 @@
 - [x] **פאריטי מוכח:** JS↔sklearn ≤ 2.2e-16 על 424 מקרים
 - [x] קישור מ-`index.html` (nav + CTA)
 
-## פעולות שנותרו (דורש חשבון GitHub שלך)
-- [ ] `git remote add origin …` + `git push -u origin main`
-- [ ] GitHub → Settings → Pages → Source = branch `main`, תיקייה `/docs`
+## פריסה
+- [x] נדחף ל-GitHub: `github.com/DataScienceOritAlma/nhanes-telomere-autoimmune`
+- [ ] **נותר (web UI בלבד):** Settings → Pages → Source = branch `main`,
+      תיקייה `/docs` → האתר יעלה ב-
+      `https://datascienceoritalma.github.io/nhanes-telomere-autoimmune/`
 
 ---
 
